@@ -1,0 +1,10 @@
+1- rm -f ios/Podfile ios/Podfile.lock
+2- git pull
+3- flutter clean y después flutter pub get
+4- cd ios && pod install --repo-update && cd ..
+5- flutter build ipa --release --build-name=1.0 --build-number=12
+6- open ios/Runner.xcworkspace. En Xcode, pulsa "Update to recommended settings" y luego Perform Changes.
+
+Revisa la firma: Signing & Capabilities, firma automática con tu equipo y com.bestar.mma.
+Elige Any iOS Device (arm64), luego Product → Archive y después Distribute App → App Store Connect → Upload.
+En App Store Connect, elige la compilación nueva y pulsa Añadir a revisión.
