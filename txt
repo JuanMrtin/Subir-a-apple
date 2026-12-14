@@ -41,8 +41,27 @@ Si la versión 12 ya la subiste alguna vez a App Store Connect, pon --build-numb
 
 
 
-mariajose@MacBook-Air-de-Maria Desktop % git clone https://github.com/JuanMrtin/mma_manager.git
-Cloning into 'mma_manager'...
-remote: Repository not found.
-fatal: repository 'https://github.com/JuanMrtin/mma_manager.git/' not found
-mariajose@MacBook-Air-de-Maria Desktop % 
+
+La rápida: el ZIP desde el navegador.
+
+En el Mac, abre github.com y entra con la cuenta JuanMrtin.
+Ve a github.com/JuanMrtin/mma_manager, pulsa el botón verde Code y luego Download ZIP.
+Descomprímelo; te queda una carpeta mma_manager-main nueva, que ya trae el último commit.
+Borra o renombra antes la mma_manager-main vieja del Escritorio, para no confundirlas.
+
+Entra en esa carpeta y sigue desde el flutter clean, sin los pasos 1 y 2:
+
+cd ~/Downloads/mma_manager-main
+
+(Cambia la ruta si la descomprimiste en otro sitio.)
+
+La otra, si quieres poder hacer git pull más adelante: inicia sesión con la herramienta de GitHub y clona.
+
+brew install gh
+gh auth login
+
+Elige GitHub.com, HTTPS y entrar con el navegador. Luego:
+
+gh repo clone JuanMrtin/mma_manager
+
+Para publicar ahora te basta con el ZIP.
