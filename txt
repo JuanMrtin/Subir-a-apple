@@ -34,3 +34,15 @@ flutter build ipa --release --build-name=1.0 --build-number=12
 Después, lo de Xcode igual que lo tenías: open ios/Runner.xcworkspace, la firma, Archive y Upload.
 
 Si la versión 12 ya la subiste alguna vez a App Store Connect, pon --build-number=13, porque no deja repetir el número.
+
+
+
+
+
+
+
+mariajose@MacBook-Air-de-Maria Desktop % git clone https://github.com/JuanMrtin/mma_manager.git
+Cloning into 'mma_manager'...
+remote: Repository not found.
+fatal: repository 'https://github.com/JuanMrtin/mma_manager.git/' not found
+mariajose@MacBook-Air-de-Maria Desktop % 
