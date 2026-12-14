@@ -1,18 +1,14 @@
-1. Actualiza CocoaPods. Ese error de “HTTP2” suele salir con versiones antiguas. Mira primero cuál tienes:
+Esa ya es la versión más reciente, así que actualizar no lo arregla. Toca cambiar de dónde descarga CocoaPods, que es la opción 2:
 
-pod --version
-Si es menor que 1.16, actualízalo. Si lo instalaste con Homebrew:
-
-brew upgrade cocoapods
-Si lo instalaste con Ruby:
-
-sudo gem install cocoapods
-Después, dentro de ios, vuelve a probar:
-
-pod install --repo-update
-2. Si sigue fallando, descarga desde GitHub en lugar de ese servidor. Abre ios/Podfile con cualquier editor y pon esta línea como primera línea del archivo:
-
+Abre el archivo ios/Podfile (por ejemplo con TextEdit).
+Pon esta línea como primera línea del archivo y guarda:
 source 'https://github.com/CocoaPods/Specs.git'
-Luego, dentro de ios:
-
+En la terminal, dentro de ios:
 pod install --repo-update
+
+La primera vez tarda entre 10 y 30 minutos porque descarga el catálogo de librerías desde GitHub, así que déjalo terminar aunque parezca parado. Cuando salga "Pod installation complete!":
+
+cd ..
+flutter build ipa --release --build-name=1.0 --build-number=12
+
+Si en algún paso sale un error, pégamelo.
