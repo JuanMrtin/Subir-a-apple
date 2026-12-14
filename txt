@@ -8,3 +8,5 @@
 Revisa la firma: Signing & Capabilities, firma automática con tu equipo y com.bestar.mma.
 Elige Any iOS Device (arm64), luego Product → Archive y después Distribute App → App Store Connect → Upload.
 En App Store Connect, elige la compilación nueva y pulsa Añadir a revisión.
+fatal: not a git repository (or any of the parent directories): .git
+mariajose@MacBook-Air-de-Maria mma_manager-main % 
