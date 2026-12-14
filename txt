@@ -138,3 +138,24 @@ Elige GitHub.com, HTTPS y entrar con el navegador. Luego:
 gh repo clone JuanMrtin/mma_manager
 
 Para publicar ahora te basta con el ZIP.
+
+
+
+
+
+
+
+
+
+mariajose@MacBook-Air-de-Maria ios % pod install 
+Analyzing dependencies
+[!] CocoaPods could not find compatible versions for pod "Flutter":
+  In Podfile:
+    Flutter (from `Flutter`)
+
+    webview_flutter_wkwebview (from `.symlinks/plugins/webview_flutter_wkwebview/darwin`) was resolved to 0.0.1, which depends on
+      Flutter
+
+Specs satisfying the `Flutter (from `Flutter`), Flutter` dependency were found, but they required a higher minimum deployment target.
+mariajose@MacBook-Air-de-Maria ios % 
+
