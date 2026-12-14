@@ -10,3 +10,27 @@ Elige Any iOS Device (arm64), luego Product → Archive y después Distribute Ap
 En App Store Connect, elige la compilación nueva y pulsa Añadir a revisión.
 fatal: not a git repository (or any of the parent directories): .git
 mariajose@MacBook-Air-de-Maria mma_manager-main % 
+
+
+
+Ese error sale porque la carpeta mma_manager-main no viene de clonar el repositorio: se bajó como ZIP desde GitHub (por eso termina en -main). Un ZIP no lleva la carpeta .git, así que git pull no puede funcionar ahí.
+
+Y no hagas el paso 1. El ios/Podfile ahora va dentro del repositorio con los ajustes de iOS (iOS 13 de mínimo y sin los avisos de las librerías). Si lo borras, pierdes justo ese arreglo.
+
+Lo más limpio es clonarlo de nuevo en una carpeta aparte, en el Mac:
+
+cd ~/Desktop
+git clone https://github.com/JuanMrtin/mma_manager.git
+cd mma_manager
+
+Si te pide usuario y contraseña (el repositorio es privado), la contraseña normal de GitHub no sirve. En ese caso es más fácil bajar el ZIP otra vez desde GitHub (botón verde Code → Download ZIP), descomprimirlo y entrar en esa carpeta nueva. Así traes también el último commit.
+
+Ya dentro de la carpeta nueva, sigue sin los pasos 1 y 2:
+
+flutter clean && flutter pub get
+cd ios && pod install --repo-update && cd ..
+flutter build ipa --release --build-name=1.0 --build-number=12
+
+Después, lo de Xcode igual que lo tenías: open ios/Runner.xcworkspace, la firma, Archive y Upload.
+
+Si la versión 12 ya la subiste alguna vez a App Store Connect, pon --build-number=13, porque no deja repetir el número.
