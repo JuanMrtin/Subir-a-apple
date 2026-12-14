@@ -1,161 +1,18 @@
-1- rm -f ios/Podfile ios/Podfile.lock
-2- git pull
-3- flutter clean y después flutter pub get
-4- cd ios && pod install --repo-update && cd ..
-5- flutter build ipa --release --build-name=1.0 --build-number=12
-6- open ios/Runner.xcworkspace. En Xcode, pulsa "Update to recommended settings" y luego Perform Changes.
+1. Actualiza CocoaPods. Ese error de “HTTP2” suele salir con versiones antiguas. Mira primero cuál tienes:
 
-Revisa la firma: Signing & Capabilities, firma automática con tu equipo y com.bestar.mma.
-Elige Any iOS Device (arm64), luego Product → Archive y después Distribute App → App Store Connect → Upload.
-En App Store Connect, elige la compilación nueva y pulsa Añadir a revisión.
-fatal: not a git repository (or any of the parent directories): .git
-mariajose@MacBook-Air-de-Maria mma_manager-main % 
+pod --version
+Si es menor que 1.16, actualízalo. Si lo instalaste con Homebrew:
 
+brew upgrade cocoapods
+Si lo instalaste con Ruby:
 
+sudo gem install cocoapods
+Después, dentro de ios, vuelve a probar:
 
-Ese error sale porque la carpeta mma_manager-main no viene de clonar el repositorio: se bajó como ZIP desde GitHub (por eso termina en -main). Un ZIP no lleva la carpeta .git, así que git pull no puede funcionar ahí.
+pod install --repo-update
+2. Si sigue fallando, descarga desde GitHub en lugar de ese servidor. Abre ios/Podfile con cualquier editor y pon esta línea como primera línea del archivo:
 
-Y no hagas el paso 1. El ios/Podfile ahora va dentro del repositorio con los ajustes de iOS (iOS 13 de mínimo y sin los avisos de las librerías). Si lo borras, pierdes justo ese arreglo.
+source 'https://github.com/CocoaPods/Specs.git'
+Luego, dentro de ios:
 
-Lo más limpio es clonarlo de nuevo en una carpeta aparte, en el Mac:
-
-cd ~/Desktop
-git clone https://github.com/JuanMrtin/mma_manager.git
-cd mma_manager
-
-Si te pide usuario y contraseña (el repositorio es privado), la contraseña normal de GitHub no sirve. En ese caso es más fácil bajar el ZIP otra vez desde GitHub (botón verde Code → Download ZIP), descomprimirlo y entrar en esa carpeta nueva. Así traes también el último commit.
-
-Ya dentro de la carpeta nueva, sigue sin los pasos 1 y 2:
-
-flutter clean && flutter pub get
-cd ios && pod install --repo-update && cd ..
-flutter build ipa --release --build-name=1.0 --build-number=12
-
-Después, lo de Xcode igual que lo tenías: open ios/Runner.xcworkspace, la firma, Archive y Upload.
-
-Si la versión 12 ya la subiste alguna vez a App Store Connect, pon --build-number=13, porque no deja repetir el número.
-
-
-
-
-
-
-
-
-La rápida: el ZIP desde el navegador.
-
-En el Mac, abre github.com y entra con la cuenta JuanMrtin.
-Ve a github.com/JuanMrtin/mma_manager, pulsa el botón verde Code y luego Download ZIP.
-Descomprímelo; te queda una carpeta mma_manager-main nueva, que ya trae el último commit.
-Borra o renombra antes la mma_manager-main vieja del Escritorio, para no confundirlas.
-
-Entra en esa carpeta y sigue desde el flutter clean, sin los pasos 1 y 2:
-
-cd ~/Downloads/mma_manager-main
-
-(Cambia la ruta si la descomprimiste en otro sitio.)
-
-La otra, si quieres poder hacer git pull más adelante: inicia sesión con la herramienta de GitHub y clona.
-
-brew install gh
-gh auth login
-
-
-
-
-
-
-
-
-mariajose@MacBook-Air-de-Maria mma_manager-main % flutter pub get
-Resolving dependencies... 
-Downloading packages... 
-  archive 4.6.0 (4.7.1 available)
-  audioplayers 6.7.1 (6.8.1 available)
-  audioplayers_android 5.2.1 (5.3.0 available)
-  audioplayers_darwin 6.4.0 (6.5.0 available)
-  audioplayers_linux 4.2.1 (4.3.0 available)
-  audioplayers_platform_interface 7.1.1 (7.2.0 available)
-  audioplayers_web 5.2.1 (5.3.0 available)
-  audioplayers_windows 4.3.1 (4.4.1 available)
-  clock 1.1.2 (1.1.3 available)
-  code_assets 1.2.1 (2.2.0 available)
-  cross_file 0.3.5+5 (0.4.0 available)
-  cupertino_icons 1.0.9 (2.0.0 available)
-  file_selector_android 0.5.2+6 (0.5.2+11 available)
-  file_selector_ios 0.5.3+6 (0.5.3+7 available)
-  file_selector_macos 0.9.5+1 (0.9.5+2 available)
-  google_mobile_ads 5.3.1 (9.3.0 available)
-  hooks 2.0.2 (2.2.0 available)
-  http 1.6.0 (1.7.0 available)
-  http_parser 4.1.2 (4.1.3 available)
-  in_app_purchase 3.3.1 (3.3.2 available)
-  in_app_purchase_android 0.5.0 (0.5.5 available)
-  jni 1.1.1 (1.2.1 available)
-  jni_flutter 1.0.4+1 (1.1.0 available)
-  lottie 3.7.0 (3.8.2 available)
-> matcher 0.12.20 (was 0.12.19)
-  material_color_utilities 0.13.0 (0.13.1 available)
-> meta 1.19.0 (was 1.17.0)
-  objective_c 9.5.0 (9.6.4 available)
-  path_provider_linux 2.2.1 (2.2.2 available)
-  path_provider_platform_interface 2.1.2 (2.1.3 available)
-  platform 3.1.6 (3.2.0 available)
-  record_use 0.6.0 (1.1.1 available)
-  shared_preferences 2.5.5 (2.5.6 available)
-  shared_preferences_android 2.4.23 (2.5.5 available)
-  shared_preferences_foundation 2.5.6 (2.6.2 available)
-  stack_trace 1.12.1 (1.12.2 available)
-  synchronized 3.4.0+1 (3.6.1+3 available)
-> test_api 0.7.12 (was 0.7.10) (0.7.16 available)
-  uuid 4.6.0 (4.7.0 available)
-> vector_math 2.4.4 (was 2.2.0)
-  vm_service 15.2.0 (15.4.0 available)
-  web 1.1.1 (1.1.2 available)
-  webview_flutter 4.13.1 (4.14.1 available)
-  webview_flutter_android 4.12.0 (4.14.1 available)
-  webview_flutter_wkwebview 3.25.1 (3.27.2 available)
-Changed 4 dependencies!
-42 packages have newer versions incompatible with dependency constraints.
-Try `flutter pub outdated` for more information.
-Upgrading analysis_options.yaml to exclude build and platform directories.
-mariajose@MacBook-Air-de-Maria mma_manager-main % cd ios && pod install --repo-update && cd ..
-Updating local specs repositories
-Analyzing dependencies
-[!] CDN: trunk Repo update failed - 9 error(s):
-CDN: trunk URL couldn't be downloaded: https://cdn.jsdelivr.net/cocoa/Specs/5/9/a/Google-Mobile-Ads-SDK/13.10.0/Google-Mobile-Ads-SDK.podspec.json Response: Error in the HTTP2 framing layer
-CDN: trunk URL couldn't be downloaded: https://cdn.jsdelivr.net/cocoa/Specs/5/9/a/Google-Mobile-Ads-SDK/13.11.0/Google-Mobile-Ads-SDK.podspec.json Response: Error in the HTTP2 framing layer
-CDN: trunk URL couldn't be downloaded: https://cdn.jsdelivr.net/cocoa/Specs/5/9/a/Google-Mobile-Ads-SDK/13.12.0/Google-Mobile-Ads-SDK.podspec.json Response: Error in the HTTP2 framing layer
-CDN: trunk URL couldn't be downloaded: https://cdn.jsdelivr.net/cocoa/Specs/5/9/a/Google-Mobile-Ads-SDK/13.13.0/Google-Mobile-Ads-SDK.podspec.json Response: Error in the HTTP2 framing layer
-CDN: trunk URL couldn't be downloaded: https://cdn.jsdelivr.net/cocoa/Specs/5/9/a/Google-Mobile-Ads-SDK/13.5.0/Google-Mobile-Ads-SDK.podspec.json Response: Error in the HTTP2 framing layer
-CDN: trunk URL couldn't be downloaded: https://cdn.jsdelivr.net/cocoa/Specs/5/9/a/Google-Mobile-Ads-SDK/13.6.0/Google-Mobile-Ads-SDK.podspec.json Response: Error in the HTTP2 framing layer
-CDN: trunk URL couldn't be downloaded: https://cdn.jsdelivr.net/cocoa/Specs/5/9/a/Google-Mobile-Ads-SDK/13.7.0/Google-Mobile-Ads-SDK.podspec.json Response: Error in the HTTP2 framing layer
-CDN: trunk URL couldn't be downloaded: https://cdn.jsdelivr.net/cocoa/Specs/5/9/a/Google-Mobile-Ads-SDK/13.8.0/Google-Mobile-Ads-SDK.podspec.json Response: Error in the HTTP2 framing layer
-CDN: trunk URL couldn't be downloaded: https://cdn.jsdelivr.net/cocoa/Specs/5/9/a/Google-Mobile-Ads-SDK/13.9.0/Google-Mobile-Ads-SDK.podspec.json Response: Error in the HTTP2 framing layer
-mariajose@MacBook-Air-de-Maria ios % 
-Elige GitHub.com, HTTPS y entrar con el navegador. Luego:
-
-gh repo clone JuanMrtin/mma_manager
-
-Para publicar ahora te basta con el ZIP.
-
-
-
-
-
-
-
-
-
-mariajose@MacBook-Air-de-Maria ios % pod install 
-Analyzing dependencies
-[!] CocoaPods could not find compatible versions for pod "Flutter":
-  In Podfile:
-    Flutter (from `Flutter`)
-
-    webview_flutter_wkwebview (from `.symlinks/plugins/webview_flutter_wkwebview/darwin`) was resolved to 0.0.1, which depends on
-      Flutter
-
-Specs satisfying the `Flutter (from `Flutter`), Flutter` dependency were found, but they required a higher minimum deployment target.
-mariajose@MacBook-Air-de-Maria ios % 
-
+pod install --repo-update
