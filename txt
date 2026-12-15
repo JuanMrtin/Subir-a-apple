@@ -1,14 +1,10 @@
-Esa ya es la versión más reciente, así que actualizar no lo arregla. Toca cambiar de dónde descarga CocoaPods, que es la opción 2:
+1- rm -f ios/Podfile ios/Podfile.lock
+2- git pull
+3- flutter clean y después flutter pub get
+4- cd ios && pod install --repo-update && cd ..
+5- flutter build ipa --release --build-name=1.0 --build-number=12
+6- open ios/Runner.xcworkspace. En Xcode, pulsa "Update to recommended settings" y luego Perform Changes.
 
-Abre el archivo ios/Podfile (por ejemplo con TextEdit).
-Pon esta línea como primera línea del archivo y guarda:
-source 'https://github.com/CocoaPods/Specs.git'
-En la terminal, dentro de ios:
-pod install --repo-update
-
-La primera vez tarda entre 10 y 30 minutos porque descarga el catálogo de librerías desde GitHub, así que déjalo terminar aunque parezca parado. Cuando salga "Pod installation complete!":
-
-cd ..
-flutter build ipa --release --build-name=1.0 --build-number=12
-
-Si en algún paso sale un error, pégamelo.
+Revisa la firma: Signing & Capabilities, firma automática con tu equipo y com.bestar.mma.
+Elige Any iOS Device (arm64), luego Product → Archive y después Distribute App → App Store Connect → Upload.
+En App Store Connect, elige la compilación nueva y pulsa Añadir a revisión.
